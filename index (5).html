@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PM Math Mafia — Saurav Mishra</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-900: #0a2e1a;
+      --green-800: #103d22;
+      --green-700: #15522e;
+      --green-600: #1a6639;
+      --green-500: #1f7a44;
+      --green-400: #2a9d5c;
+      --green-300: #4cba78;
+      --green-200: #84d4a3;
+      --green-100: #c0ecce;
+      --green-50:  #e8f7ed;
+      --gold: #d4a017;
+      --gold-light: #f0c84a;
+      --white: #ffffff;
+      --off-white: #f7faf8;
+      --text-dark: #0f1f15;
+      --text-mid: #2e5040;
+      --text-muted: #5a7a68;
+      --border: rgba(26,102,57,0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--off-white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,46,26,0.97);
+      backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 60px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      color: var(--white); font-size: 1.25rem; font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .nav-logo span { color: var(--gold-light); }
+    .nav-links { display: flex; gap: 0.25rem; }
+    .nav-links a {
+      color: rgba(255,255,255,0.75); text-decoration: none;
+      font-size: 0.875rem; font-weight: 500;
+      padding: 0.4rem 0.85rem; border-radius: 6px;
+      transition: all 0.2s;
+    }
+    .nav-links a:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    .nav-links a.active { background: var(--green-600); color: #fff; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(155deg, var(--green-900) 0%, var(--green-700) 50%, var(--green-500) 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 6rem 2rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle at 20% 50%, rgba(212,160,23,0.12) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(76,186,120,0.1) 0%, transparent 40%);
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      color: var(--gold-light); font-size: 0.8rem; font-weight: 600;
+      padding: 6px 14px; border-radius: 20px; margin-bottom: 1.5rem;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      animation: fadeDown 0.6s ease both;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 900; color: var(--white);
+      line-height: 1.05; letter-spacing: -0.02em;
+      animation: fadeDown 0.7s 0.1s ease both;
+    }
+    .hero h1 span { color: var(--gold-light); }
+    .hero-sub {
+      font-size: 1.15rem; color: rgba(255,255,255,0.75);
+      margin: 1.25rem 0 2.5rem; font-weight: 300;
+      animation: fadeDown 0.7s 0.2s ease both;
+    }
+    .hero-sub strong { color: var(--green-200); font-weight: 500; }
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+      animation: fadeDown 0.7s 0.3s ease both;
+    }
+    .btn-primary {
+      background: var(--gold); color: var(--green-900);
+      padding: 0.8rem 2rem; border-radius: 8px; font-weight: 600;
+      font-size: 0.95rem; text-decoration: none; transition: all 0.2s;
+      border: none; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,160,23,0.35); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      padding: 0.8rem 2rem; border-radius: 8px; font-weight: 500;
+      font-size: 0.95rem; text-decoration: none; transition: all 0.2s;
+      border: 1.5px solid rgba(255,255,255,0.35); cursor: pointer;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+
+    .hero-stats {
+      display: flex; gap: 3rem; margin-top: 4rem;
+      animation: fadeDown 0.7s 0.4s ease both;
+    }
+    .stat { text-align: center; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--white); font-weight: 700; }
+    .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    .scroll-hint {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      color: rgba(255,255,255,0.4); font-size: 0.75rem; letter-spacing: 0.1em;
+      animation: bounce 2s infinite;
+    }
+    .scroll-hint::after {
+      content: ''; width: 1px; height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.3), transparent);
+    }
+
+    /* ── ANNOUNCEMENT ── */
+    .announcement-bar {
+      background: var(--green-50); border-bottom: 1px solid var(--border);
+      padding: 0.85rem 2rem; text-align: center;
+    }
+    .announcement-bar p {
+      font-size: 0.875rem; color: var(--text-mid);
+    }
+    .announcement-bar strong { color: var(--green-600); }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--green-400); margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700;
+      color: var(--text-dark); line-height: 1.2; margin-bottom: 1rem;
+    }
+    .section-desc { font-size: 1rem; color: var(--text-muted); max-width: 560px; line-height: 1.7; }
+
+    /* ── SUBJECTS ── */
+    #subjects { background: var(--white); }
+    .subjects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .subject-card {
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 2rem;
+      background: var(--off-white);
+      transition: all 0.25s; cursor: pointer;
+      position: relative; overflow: hidden;
+    }
+    .subject-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--green-400), var(--green-300));
+      transform: scaleX(0); transition: transform 0.3s; transform-origin: left;
+    }
+    .subject-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(10,46,26,0.1); border-color: var(--green-300); }
+    .subject-card:hover::before { transform: scaleX(1); }
+    .subject-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .subject-card h3 { font-family: 'Playfair Display', serif; font-size: 1.35rem; margin-bottom: 0.5rem; color: var(--text-dark); }
+    .subject-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+    .subject-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 1.25rem; }
+    .tag {
+      background: var(--green-50); color: var(--green-700);
+      font-size: 0.75rem; font-weight: 600; padding: 3px 10px;
+      border-radius: 20px; border: 1px solid var(--green-100);
+    }
+
+    /* ── NOTES ── */
+    #notes { background: var(--off-white); }
+    .notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; margin-top: 3rem; }
+    .note-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.25rem; display: flex; gap: 1rem; align-items: flex-start;
+      transition: all 0.2s;
+    }
+    .note-card:hover { box-shadow: 0 8px 24px rgba(10,46,26,0.08); border-color: var(--green-300); }
+    .note-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--green-50); border: 1px solid var(--green-100);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .note-title { font-size: 0.9rem; font-weight: 600; color: var(--text-dark); margin-bottom: 3px; }
+    .note-meta { font-size: 0.78rem; color: var(--text-muted); }
+    .note-badge {
+      display: inline-block; font-size: 0.7rem; font-weight: 600;
+      padding: 2px 8px; border-radius: 4px; margin-top: 6px;
+    }
+    .badge-math { background: #e8f7ed; color: #1a6639; }
+    .badge-sci  { background: #fff8e6; color: #8a5a00; }
+    .add-note-placeholder {
+      background: transparent; border: 1.5px dashed var(--green-200); border-radius: 12px;
+      padding: 1.25rem; display: flex; align-items: center; justify-content: center;
+      gap: 8px; color: var(--green-400); font-size: 0.85rem; font-weight: 500;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .add-note-placeholder:hover { background: var(--green-50); border-color: var(--green-400); }
+
+    /* ── VIDEOS ── */
+    #videos { background: var(--white); }
+    .videos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .video-card {
+      border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+      background: var(--off-white); transition: all 0.25s;
+    }
+    .video-card:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(10,46,26,0.1); }
+    .video-thumb {
+      height: 160px; background: linear-gradient(135deg, var(--green-800), var(--green-600));
+      display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .play-btn {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: rgba(255,255,255,0.15); border: 2px solid rgba(255,255,255,0.6);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; cursor: pointer; transition: all 0.2s;
+    }
+    .play-btn:hover { background: rgba(255,255,255,0.25); transform: scale(1.1); }
+    .video-label {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(0,0,0,0.45); color: #fff;
+      font-size: 0.7rem; padding: 3px 8px; border-radius: 4px; font-weight: 500;
+    }
+    .video-info { padding: 1rem 1.25rem; }
+    .video-title { font-size: 0.95rem; font-weight: 600; color: var(--text-dark); margin-bottom: 4px; }
+    .video-sub { font-size: 0.8rem; color: var(--text-muted); }
+    .video-embed-note {
+      font-size: 0.75rem; color: var(--green-500); margin-top: 6px; font-style: italic;
+    }
+
+    /* ── ASSIGNMENTS ── */
+    #assignments { background: var(--off-white); }
+    .assignments-list { margin-top: 3rem; display: flex; flex-direction: column; gap: 1rem; }
+    .assignment-row {
+      background: var(--white); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.25rem 1.5rem; display: flex; align-items: center; gap: 1.25rem;
+      transition: all 0.2s;
+    }
+    .assignment-row:hover { border-color: var(--green-300); box-shadow: 0 4px 16px rgba(10,46,26,0.06); }
+    .assign-num {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: var(--green-50); border: 1px solid var(--green-100);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; font-weight: 700; color: var(--green-600); flex-shrink: 0;
+    }
+    .assign-info { flex: 1; }
+    .assign-title { font-size: 0.95rem; font-weight: 600; color: var(--text-dark); }
+    .assign-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+    .assign-due {
+      font-size: 0.78rem; font-weight: 600; padding: 4px 12px; border-radius: 20px;
+    }
+    .due-soon { background: #fff3e0; color: #b35a00; }
+    .due-upcoming { background: var(--green-50); color: var(--green-700); }
+    .due-open { background: #e3f2fd; color: #1a5276; }
+
+    /* ── RESOURCES ── */
+    #resources { background: var(--white); }
+    .resources-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin-top: 3rem; }
+    .resource-card {
+      background: var(--off-white); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.25rem; text-decoration: none; color: inherit;
+      transition: all 0.2s; display: block;
+    }
+    .resource-card:hover { border-color: var(--green-400); background: var(--green-50); transform: translateY(-2px); }
+    .resource-icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
+    .resource-name { font-size: 0.9rem; font-weight: 600; color: var(--text-dark); margin-bottom: 3px; }
+    .resource-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+    .resource-arrow { font-size: 0.8rem; color: var(--green-400); margin-top: 8px; font-weight: 600; }
+
+    /* ── GALLERY ── */
+    #gallery { background: var(--off-white); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-top: 3rem; }
+    .gallery-item {
+      border-radius: 12px; overflow: hidden; aspect-ratio: 4/3;
+      background: linear-gradient(135deg, var(--green-100), var(--green-200));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; color: var(--green-700); font-weight: 500;
+      border: 1px solid var(--border); position: relative; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .gallery-item:hover { transform: scale(1.02); box-shadow: 0 8px 24px rgba(10,46,26,0.12); }
+    .gallery-item span { text-align: center; padding: 1rem; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--white); }
+    .about-inner {
+      display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: center;
+    }
+    .about-avatar {
+      width: 180px; height: 180px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-500), var(--green-300));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--white);
+      font-weight: 900; border: 4px solid var(--green-100);
+      box-shadow: 0 12px 40px rgba(26,102,57,0.25);
+    }
+    .about-text h2 { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 1rem; }
+    .about-text p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem; }
+    .about-details { display: flex; gap: 2rem; margin-top: 1.5rem; flex-wrap: wrap; }
+    .about-detail { display: flex; flex-direction: column; gap: 2px; }
+    .detail-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+    .detail-value { font-size: 0.9rem; font-weight: 600; color: var(--text-dark); }
+
+    /* ── QUIZZES ── */
+    #quizzes { background: var(--white); }
+    .quiz-list { display: flex; flex-direction: column; gap: 2rem; margin-top: 3rem; }
+    .quiz-block {
+      border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; background: var(--off-white);
+    }
+    .quiz-header {
+      background: linear-gradient(135deg, var(--green-800), var(--green-500));
+      padding: 1rem 1.5rem; display: flex; align-items: center;
+      justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    }
+    .quiz-header-left { display: flex; align-items: center; gap: 12px; }
+    .quiz-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(255,255,255,0.15); display: flex;
+      align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;
+    }
+    .quiz-title { color: #fff; font-weight: 600; font-size: 0.95rem; margin-bottom: 2px; }
+    .quiz-meta { color: rgba(255,255,255,0.6); font-size: 0.8rem; }
+    .quiz-open-btn {
+      background: var(--gold); color: var(--green-900);
+      font-size: 0.8rem; font-weight: 700; padding: 6px 14px;
+      border-radius: 6px; text-decoration: none; white-space: nowrap;
+      transition: all 0.2s; flex-shrink: 0;
+    }
+    .quiz-open-btn:hover { background: var(--gold-light); }
+    .quiz-frame-wrap {
+      position: relative; width: 100%; background: #fff;
+      /* Key fix: min-width forces the iframe content to render at full width */
+    }
+    .quiz-frame-wrap iframe {
+      display: block;
+      width: 100%;
+      min-width: 100%;
+      height: 640px;
+      border: none;
+      /* scale trick: if Google Forms still renders narrow, this centres it */
+      transform-origin: top left;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--green-900); color: rgba(255,255,255,0.7);
+      padding: 3rem 2rem 2rem; text-align: center;
+    }
+    footer .footer-logo {
+      font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    footer .footer-logo span { color: var(--gold-light); }
+    footer p { font-size: 0.875rem; margin-bottom: 1.5rem; }
+    .footer-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem; }
+    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold-light); }
+    .footer-bottom { font-size: 0.75rem; color: rgba(255,255,255,0.3); border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 1rem; }
+      .nav-links { display: none; }
+      .hero-stats { gap: 1.5rem; }
+      .about-inner { grid-template-columns: 1fr; text-align: center; }
+      .about-avatar { margin: 0 auto; }
+      .about-details { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">PM <span>Math Mafia</span></div>
+  <div class="nav-links">
+    <a href="#subjects" class="active">Subjects</a>
+    <a href="#notes">Notes</a>
+    <a href="#videos">Videos</a>
+    <a href="#quizzes">Quizzes</a>
+    <a href="#assignments">Assignments</a>
+    <a href="#resources">Resources</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#about">About</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">📐 Mathematics & Science · Grade 6–12</div>
+  <h1>PM <span>Math</span><br>Mafia</h1>
+  <p class="hero-sub">Your one-stop study portal by <strong>Saurav Mishra</strong><br>Notes · Videos · Assignments · Resources</p>
+  <div class="hero-cta">
+    <a href="#notes" class="btn-primary">📄 Get Notes</a>
+    <a href="#videos" class="btn-outline">▶ Watch Videos</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Subjects</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">6–12</div>
+      <div class="stat-label">Grade</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Resources</div>
+    </div>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</section>
+
+<!-- ANNOUNCEMENT -->
+<div class="announcement-bar">
+  <p>📢 <strong>Announcement:</strong> KVIANS AND DEAR STUDENTS REQUEST ACCEPTED.</p>
+</div>
+
+<!-- SUBJECTS -->
+<section id="subjects">
+  <div class="container">
+    <div class="section-label">What We Cover</div>
+    <h2 class="section-title">Subjects</h2>
+    <p class="section-desc">Comprehensive study material for Mathematics and Science, designed for Grade 6–12 students.</p>
+    <div class="subjects-grid">
+      <div class="subject-card">
+        <div class="subject-icon">📐</div>
+        <h3>Mathematics</h3>
+        <p>Algebra, Geometry, Trigonometry, Calculus, Statistics and more — with solved examples and practice problems.</p>
+        <div class="subject-tags">
+          <span class="tag">Algebra</span>
+          <span class="tag">Geometry</span>
+          <span class="tag">Trigonometry</span>
+          <span class="tag">Calculus</span>
+          <span class="tag">Statistics</span>
+        </div>
+      </div>
+      <div class="subject-card">
+        <div class="subject-icon">🔬</div>
+        <h3>Science</h3>
+        <p>Physics, Chemistry and Biology — covering theory, diagrams, formulas and experiment summaries.</p>
+        <div class="subject-tags">
+          <span class="tag">Physics</span>
+          <span class="tag">Chemistry</span>
+          <span class="tag">Biology</span>
+          <span class="tag">Diagrams</span>
+          <span class="tag">Formulas</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTES -->
+<section id="notes">
+  <div class="container">
+    <div class="section-label">Study Material</div>
+    <h2 class="section-title">Notes & PDFs</h2>
+    <p class="section-desc">Chapter-wise notes for all topics. Click any note card to open and download.</p>
+    <div class="notes-grid">
+      <div class="note-card">
+        <div class="note-icon">📄</div>
+        <div>
+          <div class="note-title">Ch 1 – Number Systems</div>
+          <div class="note-meta">Mathematics · Grade 9</div>
+          <span class="note-badge badge-math">Maths</span>
+        </div>
+      </div>
+      <div class="note-card">
+        <div class="note-icon">📄</div>
+        <div>
+          <div class="note-title">Ch 2 – Polynomials</div>
+          <div class="note-meta">Mathematics · Grade 9</div>
+          <span class="note-badge badge-math">Maths</span>
+        </div>
+      </div>
+      <div class="note-card">
+        <div class="note-icon">📄</div>
+        <div>
+          <div class="note-title">Ch 3 – Coordinate Geometry</div>
+          <div class="note-meta">Mathematics · Grade 9</div>
+          <span class="note-badge badge-math">Maths</span>
+        </div>
+      </div>
+      <div class="note-card">
+        <div class="note-icon">🔬</div>
+        <div>
+          <div class="note-title">Ch 1 – Matter in Our Surroundings</div>
+          <div class="note-meta">Science · Grade 9</div>
+          <span class="note-badge badge-sci">Science</span>
+        </div>
+      </div>
+      <div class="note-card">
+        <div class="note-icon">🔬</div>
+        <div>
+          <div class="note-title">Ch 2 – Is Matter Around Us Pure</div>
+          <div class="note-meta">Science · Grade 9</div>
+          <span class="note-badge badge-sci">Science</span>
+        </div>
+      </div>
+      <div class="note-card">
+        <div class="note-icon">🔬</div>
+        <div>
+          <div class="note-title">Ch 3 – Atoms & Molecules</div>
+          <div class="note-meta">Science · Grade 9</div>
+          <span class="note-badge badge-sci">Science</span>
+        </div>
+      </div>
+      <div class="note-card">
+        <div class="note-icon">📄</div>
+        <div>
+          <div class="note-title">Ch 4 – Quadratic Equations</div>
+          <div class="note-meta">Mathematics · Grade 10</div>
+          <span class="note-badge badge-math">Maths</span>
+        </div>
+      </div>
+      <div class="note-card">
+        <div class="note-icon">📄</div>
+        <div>
+          <div class="note-title">Ch 5 – Trigonometry Basics</div>
+          <div class="note-meta">Mathematics · Grade 10</div>
+          <span class="note-badge badge-math">Maths</span>
+        </div>
+      </div>
+      <div class="add-note-placeholder">
+        ＋ Add More Notes
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+  <div class="container">
+    <div class="section-label">Video Lessons</div>
+    <h2 class="section-title">Watch & Learn</h2>
+    <p class="section-desc">YouTube videos organized by topic. Watch directly or open on YouTube for full-screen.</p>
+    <div class="videos-grid">
+      <div class="video-card">
+        <div class="video-thumb">
+          <div class="play-btn">▶</div>
+          <div class="video-label">Mathematics</div>
+        </div>
+        <div class="video-info">
+          <div class="video-title">Introduction to Quadratic Equations</div>
+          <div class="video-sub">Grade 10 · Chapter 4</div>
+          <div class="video-embed-note">📌 Paste your YouTube link here</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb" style="background: linear-gradient(135deg, #0a2e40, #0f5a5a);">
+          <div class="play-btn">▶</div>
+          <div class="video-label">Science</div>
+        </div>
+        <div class="video-info">
+          <div class="video-title">Atoms & Molecules Explained</div>
+          <div class="video-sub">Grade 9 · Chapter 3</div>
+          <div class="video-embed-note">📌 Paste your YouTube link here</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb" style="background: linear-gradient(135deg, #2e1a0a, #7a4a10);">
+          <div class="play-btn">▶</div>
+          <div class="video-label">Mathematics</div>
+        </div>
+        <div class="video-info">
+          <div class="video-title">Trigonometry — sin, cos, tan</div>
+          <div class="video-sub">Grade 10 · Chapter 5</div>
+          <div class="video-embed-note">📌 Paste your YouTube link here</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZZES -->
+<section id="quizzes">
+  <div class="container">
+    <div class="section-label">Test Yourself</div>
+    <h2 class="section-title">Online Quizzes</h2>
+    <p class="section-desc">Take chapter-wise quizzes and get your score instantly with correct answers shown.</p>
+
+    <div class="quiz-list">
+
+      <!-- QUIZ 1 -->
+      <div class="quiz-block">
+        <div class="quiz-header">
+          <div class="quiz-header-left">
+            <div class="quiz-icon">📝</div>
+            <div>
+              <div class="quiz-title">Chapter 2 – Polynomials Quiz</div>
+              <div class="quiz-meta">Mathematics · Grade 9 · MCQ · Instant results</div>
+            </div>
+          </div>
+          <a class="quiz-open-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdTg1VsXiEeenNl426PzxIPn1AuMA_MBEhu1CfnzHZHnToHgA/viewform" target="_blank">Open in new tab ↗</a>
+          <iframe
+            src="https://docs.google.com/forms/d/e/1FAIpQLSdTg1VsXiEeenNl426PzxIPn1AuMA_MBEhu1CfnzHZHnToHgA/viewform?embedded=true"
+            width="100%"
+            height="640"
+            frameborder="0"
+            marginheight="0"
+            marginwidth="0"
+            scrolling="yes"
+            allowfullscreen>
+            Loading quiz...
+          </iframe>
+        </div>
+      </div>
+
+      <!-- QUIZ 2 — duplicate this block to add more quizzes -->
+      <div class="quiz-block">
+        <div class="quiz-header">
+          <div class="quiz-header-left">
+            <div class="quiz-icon">🔬</div>
+            <div>
+              <div class="quiz-title">Chapter 3 – Atoms & Molecules Quiz</div>
+              <div class="quiz-meta">Science · Grade 9 · MCQ · Instant results</div>
+            </div>
+          </div>
+          <a class="quiz-open-btn" href="PASTE_YOUR_GOOGLE_FORM_LINK_HERE" target="_blank">Open in new tab ↗</a>
+        </div>
+        <div class="quiz-frame-wrap">
+          <iframe
+            src="PASTE_YOUR_GOOGLE_FORM_EMBED_LINK_HERE"
+            width="100%"
+            height="640"
+            frameborder="0"
+            marginheight="0"
+            marginwidth="0"
+            scrolling="yes"
+            allowfullscreen>
+            Loading quiz...
+          </iframe>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ASSIGNMENTS -->
+<section id="assignments">
+  <div class="container">
+    <div class="section-label">Practice & Homework</div>
+    <h2 class="section-title">Assignments</h2>
+    <p class="section-desc">All homework, practice tests and worksheets posted here. Check due dates regularly.</p>
+    <div class="assignments-list">
+      <div class="assignment-row">
+        <div class="assign-num">01</div>
+        <div class="assign-info">
+          <div class="assign-title">Worksheet — Polynomials (Chapter 2)</div>
+          <div class="assign-sub">Mathematics · Grade 9 · 10 questions</div>
+        </div>
+        <span class="assign-due due-soon">Due Soon</span>
+      </div>
+      <div class="assignment-row">
+        <div class="assign-num">02</div>
+        <div class="assign-info">
+          <div class="assign-title">Lab Report — Matter & Its Properties</div>
+          <div class="assign-sub">Science · Grade 9 · Written submission</div>
+        </div>
+        <span class="assign-due due-upcoming">This Week</span>
+      </div>
+      <div class="assignment-row">
+        <div class="assign-num">03</div>
+        <div class="assign-info">
+          <div class="assign-title">Practice Test — Quadratic Equations</div>
+          <div class="assign-sub">Mathematics · Grade 10 · 20 marks</div>
+        </div>
+        <span class="assign-due due-upcoming">Next Week</span>
+      </div>
+      <div class="assignment-row">
+        <div class="assign-num">04</div>
+        <div class="assign-info">
+          <div class="assign-title">MCQ Quiz — Atoms & Molecules</div>
+          <div class="assign-sub">Science · Grade 9 · Google Form quiz</div>
+        </div>
+        <span class="assign-due due-open">Open</span>
+      </div>
+      <div class="assignment-row">
+        <div class="assign-num">05</div>
+        <div class="assign-info">
+          <div class="assign-title">Trigonometry Problem Set</div>
+          <div class="assign-sub">Mathematics · Grade 10 · 15 problems</div>
+        </div>
+        <span class="assign-due due-open">Open</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section id="resources">
+  <div class="container">
+    <div class="section-label">Useful Links</div>
+    <h2 class="section-title">Resources</h2>
+    <p class="section-desc">Handpicked websites, tools and references to help you study better.</p>
+    <div class="resources-grid">
+      <a href="https://www.khanacademy.org" target="_blank" class="resource-card">
+        <div class="resource-icon">🎓</div>
+        <div class="resource-name">Khan Academy</div>
+        <div class="resource-desc">Free lessons on Maths and Science with practice exercises.</div>
+        <div class="resource-arrow">Open →</div>
+      </a>
+      <a href="https://www.desmos.com/calculator" target="_blank" class="resource-card">
+        <div class="resource-icon">📈</div>
+        <div class="resource-name">Desmos Calculator</div>
+        <div class="resource-desc">Free online graphing calculator — great for visualizing equations.</div>
+        <div class="resource-arrow">Open →</div>
+      </a>
+      <a href="https://www.wolframalpha.com" target="_blank" class="resource-card">
+        <div class="resource-icon">🧮</div>
+        <div class="resource-name">Wolfram Alpha</div>
+        <div class="resource-desc">Solve complex maths problems and get step-by-step solutions.</div>
+        <div class="resource-arrow">Open →</div>
+      </a>
+      <a href="https://www.ncert.nic.in" target="_blank" class="resource-card">
+        <div class="resource-icon">📚</div>
+        <div class="resource-name">NCERT Official</div>
+        <div class="resource-desc">Download official NCERT textbooks and solutions for free.</div>
+        <div class="resource-arrow">Open →</div>
+      </a>
+      <a href="https://phet.colorado.edu" target="_blank" class="resource-card">
+        <div class="resource-icon">⚗️</div>
+        <div class="resource-name">PhET Simulations</div>
+        <div class="resource-desc">Free interactive science simulations — Physics, Chemistry, Biology.</div>
+        <div class="resource-arrow">Open →</div>
+      </a>
+      <a href="https://www.geogebra.org" target="_blank" class="resource-card">
+        <div class="resource-icon">📐</div>
+        <div class="resource-name">GeoGebra</div>
+        <div class="resource-desc">Dynamic geometry, algebra and calculus tools for students.</div>
+        <div class="resource-arrow">Open →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-label">Visual Aids</div>
+    <h2 class="section-title">Images & Diagrams</h2>
+    <p class="section-desc">Diagrams, charts and visual aids to make concepts easier to understand.</p>
+    <div class="gallery-grid">
+      <div class="gallery-item"><span>📊<br>Coordinate Geometry Diagram</span></div>
+      <div class="gallery-item" style="background: linear-gradient(135deg, #d4f1e4, #a8d8be);"><span>⚛️<br>Atomic Structure</span></div>
+      <div class="gallery-item" style="background: linear-gradient(135deg, #fef3cd, #f5dfa0);"><span>📐<br>Trigonometry Circle</span></div>
+      <div class="gallery-item" style="background: linear-gradient(135deg, #dce8f5, #b3cde8);"><span>🧬<br>Cell Structure Diagram</span></div>
+      <div class="gallery-item" style="background: linear-gradient(135deg, #f5e6f5, #d8b3d8);"><span>⚗️<br>Periodic Table</span></div>
+      <div class="gallery-item" style="background: linear-gradient(135deg, #ffe8e8, #f5b3b3);"><span>📈<br>Graph of Quadratic</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-inner">
+      <div style="display:flex; justify-content:center;">
+        <div style="width:200px;height:200px;border-radius:50%;overflow:hidden;border:4px solid var(--green-100);box-shadow:0 12px 40px rgba(26,102,57,0.25);">
+          <img src="Saurav Mishra.jpeg" alt="Saurav Mishra" style="width:100%;height:100%;object-fit:cover;object-position:center;">
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="section-label">Your Teacher</div>
+        <h2 class="section-title" style="margin-bottom:1rem;">Saurav Mishra</h2>
+        <p>Welcome to PM Math Mafia — your dedicated study portal for Mathematics and Science (Grade 6–12). I created this website to make quality study material accessible to every student, anytime and anywhere.</p>
+        <p>Here you'll find well-organized notes, video lessons, assignments and curated resources — all in one place. Feel free to reach out if you have any questions!</p>
+        <div class="about-details">
+          <div class="about-detail">
+            <span class="detail-label">Subjects</span>
+            <span class="detail-value">Maths & Science</span>
+          </div>
+          <div class="about-detail">
+            <span class="detail-label">Grade</span>
+            <span class="detail-value">9 – 12</span>
+          </div>
+          <div class="about-detail">
+            <span class="detail-label">Contact</span>
+            <span class="detail-value">your@email.com</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">PM <span>Math Mafia</span></div>
+  <p>by Saurav Mishra · Mathematics & Science · Grade 6–12</p>
+  <div class="footer-links">
+    <a href="#subjects">Subjects</a>
+    <a href="#notes">Notes</a>
+    <a href="#videos">Videos</a>
+    <a href="#quizzes">Quizzes</a>
+    <a href="#assignments">Assignments</a>
+    <a href="#resources">Resources</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#about">About</a>
+  </div>
+  <div class="footer-bottom">
+    © 2025 PM Math Mafia · Saurav Mishra · All rights reserved
+  </div>
+</footer>
+
+<script>
+  // Smooth active nav link highlight on scroll
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
